@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocStudio – Staff UK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SVG Symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-sl" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+      <symbol id="i-ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-pr" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-im" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+      <symbol id="i-ab" viewBox="0 0 24 24"><path d="M3 18l4.5-11L12 18M4.8 14h5.4"/><path d="M14 13l3 3 5-6"/></symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+      <symbol id="i-zoom-fit" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 9l-7 7M3 15l7-7"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0EA5E9"/>
+            <stop offset="1" stop-color="#0369A1"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="url(#g1)"/>
+        <rect x="16" y="10" width="32" height="42" rx="3" fill="#fff"/>
+        <rect x="21" y="16" width="22" height="3" rx="1.5" fill="#0F172A"/>
+        <rect x="21" y="23" width="17" height="2.5" rx="1.2" fill="#CBD5E1"/>
+        <rect x="21" y="29" width="20" height="2.5" rx="1.2" fill="#CBD5E1"/>
+        <rect x="21" y="35" width="14" height="2.5" rx="1.2" fill="#CBD5E1"/>
+        <circle cx="44" cy="50" r="10" fill="#0F172A"/>
+        <path d="M40 50l3 3 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-row">
+          <h1>DocStudio</h1>
+          <span class="ver-badge" id="app-ver-badge">v1.1.0</span>
+        </div>
+        <p>Staff UK – Certificates &amp; Letters</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" id="tab-btn-cert" role="tab" aria-selected="true" data-tab="tab-cert">
+        <svg class="i"><use href="#i-im"/></svg>
+        <span>Certificates</span>
+      </button>
+      <button class="tab" id="tab-btn-letters" role="tab" aria-selected="false" data-tab="tab-letters">
+        <svg class="i"><use href="#i-file"/></svg>
+        <span>Letters</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CERTIFICATES MODULE -->
+    <div id="tab-cert" class="tab-pane active" role="tabpanel">
+      <aside>
+        <section class="card">
+          <h2><svg class="i"><use href="#i-pen"/></svg>Certificate details</h2>
+          <label for="cert-name">Full name</label>
+          <input id="cert-name" type="text" value="Mayruf Ahmed">
+          <label for="cert-uid">UID No</label>
+          <input id="cert-uid" type="text" value="2026D115">
+          <label for="cert-from">From</label>
+          <input id="cert-from" type="text" value="July, 2026">
+          <label for="cert-to">To</label>
+          <input id="cert-to" type="text" value="October, 2026">
+          <label for="cert-prog">Program name</label>
+          <input id="cert-prog" type="text" value="G">
+        </section>
+
+        <section class="card">
+          <h2><svg class="i"><use href="#i-down"/></svg>Export</h2>
+          <button id="cert-png" class="p w">
+            <svg class="i"><use href="#i-im"/></svg>
+            Export PNG
+          </button>
+          <label for="cert-pdf-size">PDF page size</label>
+          <select id="cert-pdf-size">
+            <option value="0">Original (10 x 8 in)</option>
+            <option value="1">A4 landscape</option>
+            <option value="2">A3 landscape</option>
+            <option value="3">Letter landscape</option>
+            <option value="4">Legal landscape</option>
+            <option value="5">Custom (mm)...</option>
+          </select>
+          <label>Custom width / height (mm)</label>
+          <div class="row">
+            <input id="cert-cw" type="number" value="297" disabled aria-label="Custom width in mm">
+            <input id="cert-ch" type="number" value="210" disabled aria-label="Custom height in mm">
+          </div>
+          <label for="cert-pdf-fit">Image placement</label>
+          <select id="cert-pdf-fit">
+            <option value="0">Fit (whole design, margins if shape differs)</option>
+            <option value="1">Fill (covers page, edges may be cropped)</option>
+          </select>
+          <button id="cert-pdf" class="p w" style="margin-top:12px">
+            <svg class="i"><use href="#i-down"/></svg>
+            Export PDF
+          </button>
+        </section>
+
+        <section class="card">
+          <h2><svg class="i"><use href="#i-file"/></svg>Batch (CSV)</h2>
+          <button id="cert-csv-template" class="w">Save CSV template</button>
+          <button id="cert-csv-batch" class="w" style="margin-top:10px">Open CSV and export multi-page PDF</button>
+          <div id="cert-status" role="status" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <section class="card" id="cert-preview">
+        <div class="zoom-floating-bar" id="cert-zoom-bar">
+          <button class="zoom-btn" id="cert-zoom-out" type="button" title="Zoom Out"><svg class="i"><use href="#i-zoom-out"/></svg></button>
+          <span class="zoom-val" id="cert-zoom-val" title="Click to reset">100%</span>
+          <button class="zoom-btn" id="cert-zoom-in" type="button" title="Zoom In"><svg class="i"><use href="#i-zoom-in"/></svg></button>
+          <button class="zoom-btn zoom-fit" id="cert-zoom-fit" type="button" title="Fit to Screen"><svg class="i"><use href="#i-zoom-fit"/></svg><span>Fit</span></button>
+        </div>
+        <div class="canvas-viewport" id="cert-viewport">
+          <canvas id="cert-canvas"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- LETTERS (PAD PRINTER) MODULE -->
+    <div id="tab-letters" class="tab-pane" role="tabpanel" hidden>
+      <aside>
+        <section class="card">
+          <h2><svg class="i"><use href="#i-file"/></svg>Letters</h2>
+          <div id="drop" tabindex="0" role="button" aria-label="Add PDF files">
+            <svg class="i"><use href="#i-up"/></svg>
+            <b>Drop PDF(s) here</b>or click to browse
+          </div>
+          <input id="inp" type="file" accept="application/pdf" multiple hidden>
+          <div id="list"></div>
+        </section>
+
+        <section class="card" id="rvc" hidden>
+          <h2><svg class="i"><use href="#i-ab"/></svg>Review<span class="bd" id="rvbd" hidden></span></h2>
+          <div id="rv"></div>
+        </section>
+
+        <section class="card">
+          <button id="setbtn" class="sethead" type="button" aria-expanded="false">
+            <svg class="i"><use href="#i-sl"/></svg>
+            <span>Placement settings</span>
+            <svg class="i" id="chev"><use href="#i-ch"/></svg>
+          </button>
+          <div id="setbody" hidden>
+            <label for="scale">Scale (% of page width)<output id="o_scale"></output></label>
+            <input id="scale" type="range" min="85" max="105" step="0.05">
+
+            <label for="x">Horizontal shift (px)<output id="o_x"></output></label>
+            <input id="x" type="range" min="-150" max="150" step="1">
+
+            <label for="y">Vertical shift (px)<output id="o_y"></output></label>
+            <input id="y" type="range" min="-200" max="300" step="1">
+
+            <label for="wm">Watermark opacity (%)<output id="o_wm"></output></label>
+            <input id="wm" type="range" min="0" max="100" step="1">
+
+            <label for="blend">Blend mode</label>
+            <select id="blend">
+              <option value="darken">Darken (as in Photoshop)</option>
+              <option value="multiply">Multiply</option>
+              <option value="source-over">Normal</option>
+            </select>
+            <div class="row">
+              <button id="reset">Reset</button>
+              <button id="save">Save as default</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><svg class="i"><use href="#i-down"/></svg>Export</h2>
+          <button class="p w" id="dlpdf" disabled>
+            <svg class="i"><use href="#i-down"/></svg>Download print PDF (A4)
+          </button>
+          <button class="w" id="print" disabled style="margin-top:10px">
+            <svg class="i"><use href="#i-pr"/></svg>Print
+          </button>
+          <div class="row">
+            <button id="dlpng" disabled title="Download this page as a PNG">
+              <svg class="i"><use href="#i-im"/></svg>PNG
+            </button>
+            <button id="dlall" disabled>All files</button>
+          </div>
+          <div id="st" role="status" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <section id="stage" class="card">
+        <div id="bar" hidden>
+          <button id="edbtn" aria-pressed="false"><svg class="i"><use href="#i-pen"/></svg>Edit text</button>
+          <button id="undo" disabled><svg class="i"><use href="#i-undo"/></svg>Undo</button>
+          <button class="lk" id="revert" hidden>Revert all</button>
+          <span id="cnt"></span>
+          <span class="sp"></span>
+          <div class="zoom-floating-bar inline" id="let-zoom-bar">
+            <button class="zoom-btn" id="let-zoom-out" type="button" title="Zoom Out"><svg class="i"><use href="#i-zoom-out"/></svg></button>
+            <span class="zoom-val" id="let-zoom-val" title="Click to reset">100%</span>
+            <button class="zoom-btn" id="let-zoom-in" type="button" title="Zoom In"><svg class="i"><use href="#i-zoom-in"/></svg></button>
+            <button class="zoom-btn zoom-fit" id="let-zoom-fit" type="button" title="Fit to Screen"><svg class="i"><use href="#i-zoom-fit"/></svg><span>Fit</span></button>
+          </div>
+          <div id="pg" hidden>
+            <button class="ib" id="prev" aria-label="Previous page"><svg class="i"><use href="#i-l"/></svg></button>
+            <span id="pgl"></span>
+            <button class="ib" id="next" aria-label="Next page"><svg class="i"><use href="#i-r"/></svg></button>
+          </div>
+        </div>
+        <div id="thumbs-bar" class="thumbs-bar" hidden>
+          <div class="thumbs-header">
+            <span>Pages</span>
+            <small id="thumbs-count"></small>
+          </div>
+          <div id="thumbs-list" class="thumbs-list"></div>
+        </div>
+        <div id="empty">
+          <svg class="i"><use href="#i-file"/></svg>
+          No PDF yet. Add a letter to see it on the pad.
+        </div>
+        <div id="cw" hidden>
+          <canvas id="cv" width="2480" height="3508"></canvas>
+          <div id="ov"></div>
+          <div id="hl" hidden></div>
+          <div id="pop" hidden>
+            <small id="pl"></small>
+            <input id="pi" type="text" autocomplete="off" spellcheck="false" aria-label="Replacement text">
+            <div class="ch" id="pc"></div>
+            <div class="row">
+              <button id="pcn" class="sm">Cancel</button>
+              <button id="pok" class="sm p">Apply</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="lib/pdf.min.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/spell.js"></script>
+  <script src="lib/tesseract/tesseract.min.js"></script>
+  <script src="assets.js"></script>
+  <script src="certificate.js"></script>
+  <script src="letter.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
