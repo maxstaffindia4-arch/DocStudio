@@ -15,6 +15,18 @@ window.CertificateStudio = (() => {
     LY: [1120, 1200, 1280]
   };
 
+  // Signature block layout on the 3000x2400 artwork (baselines in px)
+  const SIG = {
+    NAME_SIZE: 68,
+    TITLE_SIZE: 58,
+    MAX_NAME_W: 980,
+    INK: '#0b0a09',
+    slots: [
+      { nx: 882, ny: 1790, tx: 865, ty: 1900 },
+      { nx: 2234, ny: 1790, tx: 2247, ty: 1900 }
+    ]
+  };
+
   let bgImg = null;
   let fontLoaded = false;
   let previewCanvas = null;
@@ -25,6 +37,10 @@ window.CertificateStudio = (() => {
     from: "July, 2026",
     to: "October, 2026",
     prog: "G",
+    sig1: "Abdur Razzak Chowdhury",
+    sig1Title: "General Manager",
+    sig2: "Dipto Dhar",
+    sig2Title: "HR Manager",
     pdfSize: 0,
     pdfFit: 0,
     customW: 297,
@@ -246,6 +262,37 @@ window.CertificateStudio = (() => {
       });
     });
 
+    // Signatories (names + titles) drawn over the cleaned background
+    const fam = fontLoaded ? 'MedievalSharp' : 'serif';
+    const sigs = [
+      { name: certState.sig1, title: certState.sig1Title },
+      { name: certState.sig2, title: certState.sig2Title }
+    ];
+    ctx.textAlign = 'center';
+    sigs.forEach((s, i) => {
+      const slot = SIG.slots[i];
+      const name = (s.name || '').trim();
+      const title = (s.title || '').trim();
+      if (name) {
+        let size = SIG.NAME_SIZE;
+        ctx.font = `${size}px ${fam}`;
+        const text = `(${name})`;
+        const w = ctx.measureText(text).width;
+        if (w > SIG.MAX_NAME_W) {
+          size = Math.max(36, Math.floor(size * SIG.MAX_NAME_W / w));
+          ctx.font = `${size}px ${fam}`;
+        }
+        ctx.fillStyle = SIG.INK;
+        ctx.fillText(text, slot.nx, slot.ny);
+      }
+      if (title) {
+        ctx.font = `${SIG.TITLE_SIZE}px ${fam}`;
+        ctx.fillStyle = SIG.INK;
+        ctx.fillText(title, slot.tx, slot.ty);
+      }
+    });
+    ctx.textAlign = 'left';
+
     return canvas;
   }
 
@@ -258,6 +305,10 @@ window.CertificateStudio = (() => {
     certState.from = ($('cert-from')?.value || '').trim();
     certState.to = ($('cert-to')?.value || '').trim();
     certState.prog = ($('cert-prog')?.value || '').trim();
+    certState.sig1 = ($('cert-sig1')?.value || '').trim();
+    certState.sig1Title = ($('cert-sig1-title')?.value || '').trim();
+    certState.sig2 = ($('cert-sig2')?.value || '').trim();
+    certState.sig2Title = ($('cert-sig2-title')?.value || '').trim();
 
     render(previewCanvas);
   }
@@ -328,7 +379,7 @@ window.CertificateStudio = (() => {
   }
 
   function saveCSVTemplate() {
-    const csv = 'name,uid,from,to,program\r\n"Mayruf Ahmed",2026D115,"July, 2026","October, 2026",G\r\n';
+    const csv = 'name,uid,from,to,program,sig1,sig1title,sig2,sig2title\r\n"Mayruf Ahmed",2026D115,"July, 2026","October, 2026",G,"Abdur Razzak Chowdhury","General Manager","Dipto Dhar","HR Manager"\r\n';
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -410,10 +461,10 @@ window.CertificateStudio = (() => {
 
         const header = rows[0];
         const data = rows.slice(1);
-        const keys = ['name', 'uid', 'from', 'to', 'program'];
+        const keys = ['name', 'uid', 'from', 'to', 'program', 'sig1', 'sig1title', 'sig2', 'sig2title'];
         const indices = keys.map(key => header.findIndex(h => h.trim().toLowerCase() === key));
 
-        if (indices.includes(-1)) {
+        if (indices.slice(0, 5).includes(-1)) {
           alert('CSV needs columns: name, uid, from, to, program');
           input.remove();
           return;
@@ -442,6 +493,10 @@ window.CertificateStudio = (() => {
           certState.from = row[indices[2]] || '';
           certState.to = row[indices[3]] || '';
           certState.prog = row[indices[4]] || '';
+          if (indices[5] !== -1) certState.sig1 = row[indices[5]] || '';
+          if (indices[6] !== -1) certState.sig1Title = row[indices[6]] || '';
+          if (indices[7] !== -1) certState.sig2 = row[indices[7]] || '';
+          if (indices[8] !== -1) certState.sig2Title = row[indices[8]] || '';
 
           render(tempCanvas);
           const imgData = tempCanvas.toDataURL('image/jpeg', 0.95);
@@ -466,7 +521,7 @@ window.CertificateStudio = (() => {
   function init() {
     previewCanvas = $('cert-canvas');
 
-    const inputs = ['name', 'uid', 'from', 'to', 'prog'];
+    const inputs = ['name', 'uid', 'from', 'to', 'prog', 'sig1', 'sig1-title', 'sig2', 'sig2-title'];
     inputs.forEach(id => {
       const el = $(`cert-${id}`);
       if (el) el.addEventListener('input', updatePreview);

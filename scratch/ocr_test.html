@@ -11,14 +11,12 @@
       langPath: '/app/lib/tesseract',
       gzip: true
     });
-    for (const f of ['crop_names_L','crop_names_R','crop_titles_L','crop_titles_R']) {
+    for (const f of ['v_sig1','v_sig2']) {
       const r = await w.recognize('/scratch/' + f + '.png');
       out[f] = r.data.text;
     }
     await w.terminate();
-  } catch (e) {
-    out.error = String(e && e.message || e);
-  }
+  } catch (e) { out.error = String(e && e.message || e); }
   fetch('/done', { method: 'POST', body: JSON.stringify(out) });
 })();
 </script>
